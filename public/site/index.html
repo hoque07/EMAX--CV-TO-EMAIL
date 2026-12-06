@@ -1,19 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-edition="ink">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f0e6">
+  <meta name="theme-color" content="#232622">
   <meta name="description" content="Match your CV to a job description, review evidence-based fit insights, and create a tailored application email.">
   <title>EMAX — CV-to-Job Matcher</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=1.2.0">
-  <link rel="stylesheet" href="./ambient.css?v=1.2.0">
+  <script src="./src/edition.js?v=1.3.0"></script>
+  <link rel="stylesheet" href="./styles.css?v=1.3.0">
+  <link rel="stylesheet" href="./ambient.css?v=1.3.0">
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <script src="./config.js"></script>
-  <script type="module" src="./src/app.js?v=1.2.0"></script>
+  <script type="module" src="./src/app.js?v=1.3.0"></script>
 </head>
 <body class="editorial-theme">
   <a class="skip-link" href="#workspace">Skip to the application workspace</a>
@@ -29,12 +30,17 @@
           <img class="brand-mark" src="./favicon.svg" alt="" width="36" height="36" data-motion-icon>
           <span class="brand-name">EMAX</span>
         </a>
-        <nav class="section-nav" aria-label="On this page">
-          <a href="#workspace">Workspace</a>
-          <a href="#about">How it works</a>
-          <a class="admin-link" id="adminLink" href="/admin/" target="_blank" rel="noreferrer">Admin</a>
-        </nav>
+        <button class="edition-toggle" type="button" data-edition-toggle>
+          <span class="edition-icon" aria-hidden="true" data-motion-icon></span>
+          <span class="edition-choice edition-choice--paper">Paper view</span>
+          <span class="edition-choice edition-choice--ink">Ink view</span>
+        </button>
       </div>
+      <nav class="section-nav" aria-label="On this page">
+        <a href="#workspace">Workspace</a>
+        <a href="#about">How it works</a>
+        <a class="admin-link" id="adminLink" href="/admin/" target="_blank" rel="noreferrer">Admin</a>
+      </nav>
     </header>
 
     <main>
@@ -190,7 +196,7 @@
       </section>
     </main>
 
-    <footer class="footer"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28" data-motion-icon><span class="brand-name">EMAX</span></a><span>Version 1.2.0</span></footer>
+    <footer class="footer"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28" data-motion-icon><span class="brand-name">EMAX</span></a><span>Version 1.3.0</span></footer>
   </div>
 </body>
 </html>

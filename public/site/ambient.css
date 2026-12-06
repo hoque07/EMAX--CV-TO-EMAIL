@@ -1,3 +1,48 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./fonts/instrument-serif-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --display: "Instrument Serif", Georgia, serif;
+  --on-accent: #fff;
+  --track: #e9e2d2;
+  --lead-band: #e8dcc2;
+  --lead-ink: #24312a;
+}
+:root[data-edition="ink"] {
+  color-scheme: dark;
+  --page: #232622;
+  --surface: #2e332c;
+  --white: var(--surface);
+  --ink: #f0e7d2;
+  --navy: var(--ink);
+  --muted: #d7cdb7;
+  --soft: #bfb49b;
+  --rule: #a89c81;
+  --line: #686b5a;
+  --blue: #a9d9cb;
+  --blue-dark: #c9eadf;
+  --blue-soft: #35453b;
+  --rust: #efbd87;
+  --green: #a9d6a6;
+  --green-soft: #334b39;
+  --amber: #edbf7e;
+  --amber-soft: #4b3d2d;
+  --red: #f1a99a;
+  --on-accent: #1b2c26;
+  --track: #444a3f;
+}
+
 body { isolation: isolate; }
 
 .editorial-theme {
@@ -6,6 +51,31 @@ body { isolation: isolate; }
   --ambient-second: rgba(101, 151, 116, .25);
   --ambient-second-edge: rgba(143, 170, 121, .13);
 }
+[data-edition="ink"] .editorial-theme {
+  --ambient-first: rgba(150, 119, 68, .19);
+  --ambient-first-edge: rgba(176, 123, 65, .08);
+  --ambient-second: rgba(90, 148, 119, .2);
+  --ambient-second-edge: rgba(92, 135, 101, .09);
+}
+
+.edition-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  background: var(--surface, var(--white));
+  color: var(--ink);
+  cursor: pointer;
+  font: 750 11px/1.15 ui-sans-serif, system-ui, sans-serif;
+  white-space: nowrap;
+}
+.edition-toggle:hover, .edition-toggle:focus-visible { border-color: var(--blue); }
+[data-edition="ink"] .edition-choice--ink,
+[data-edition="paper"] .edition-choice--paper { display: none; }
+.edition-icon { width: 13px; height: 13px; flex: 0 0 13px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
 
 .site-background {
   position: fixed;
@@ -138,6 +208,7 @@ body { isolation: isolate; }
   .drop-zone:is(:hover, :focus-within, .drag-over) .interface-icon--upload { translate: 0 -3px; }
   button:not(:disabled):is(:hover, :focus-visible) .interface-icon { translate: 2px 0; }
   .hero-action:is(:hover, :focus-visible) .interface-icon { translate: 2px 0; }
+  .edition-toggle:is(:hover, :focus-visible) .edition-icon { rotate: 35deg; }
   .brand:is(:hover, :focus-visible) [data-motion-icon],
   .privacy-banner:hover .interface-icon,
   .feature-grid article:hover .interface-icon,

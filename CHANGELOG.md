@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.3.0
+
+- Added a dark ink edition with a paper theme switch, self-hosted display typography, and a higher-contrast print treatment for the animated CV-to-email illustration.
+
 ## 1.2.0
 
 - Redesigned EMAX with an editorial masthead, paper palette, animated print-style artwork, and a clearer application workspace. Refined the typesetting and layout of match reports and email drafts.

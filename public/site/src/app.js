@@ -1,5 +1,5 @@
 import { analyseMatch, analyseReferenceStyle, extractApplicantName, extractJobDetails, generateEmail } from "./matcher.js";
-import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.2.0";
+import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.3.0";
 
 const $ = selector => document.querySelector(selector);
 const state = { cvText: "", cvFileName: "", analysis: null, email: null, referenceStyle: null, recordSaved: false };
