@@ -23,3 +23,9 @@ The masthead links to the workspace and the explanation of how EMAX works. Ink i
 The display font is self-hosted with its SIL Open Font License. [Instrument Serif project](https://github.com/Instrument/instrument-serif) · [Font license](../public/site/fonts/OFL-Instrument-Serif.txt)
 
 The site uses EMAX artwork and interface icons. The shared motion code controls text and icon reveals, and CSS drives the animated background and lead illustration. Both follow the device's reduced-motion preference. The hostname and publishing configuration determine whether admin controls are visible.
+
+## Scroll motion
+
+The Fold’s public page delivers HTML, CSS, and JavaScript. Its browser bundle has an Astro build path, Lenis scrolling code, and WebGL rendering code with GLSL shaders. Canvas elements appear in the page. These observations describe the client files. [The Fold homepage](https://thefold.news/) · [Public browser bundle](https://thefold.news/_astro/Base.astro_astro_type_script_index_0_lang.CzhWtrOY.js)
+
+EMAX uses a decorative paper hinge with two CSS faces. Native scroll position drives the hinge angle, illustrated lead, reading progress, section reveals, and score graphics. A passive scroll listener schedules visual updates through `requestAnimationFrame`, and a resize observer refreshes the positions when the report changes height. Keyboard focus keeps the associated panel fully visible. The Scroll motion control stores its preference independently of the Ink and Paper themes.

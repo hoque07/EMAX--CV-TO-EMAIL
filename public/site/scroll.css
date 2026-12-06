@@ -1,0 +1,109 @@
+.masthead-tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.scroll-motion-toggle[hidden], .page-turn[hidden] { display: none; }
+.scroll-motion-toggle:disabled { cursor: default; }
+.scroll-motion-dot { width: 7px; height: 7px; flex: 0 0 7px; border: 1px solid currentColor; border-radius: 50%; color: var(--muted); }
+.scroll-motion-toggle[aria-pressed="true"] .scroll-motion-dot { background: var(--green); border-color: var(--green); }
+
+.reading-progress { display: none; }
+[data-scroll-motion="off"] { scroll-behavior: auto; }
+
+.page-turn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  height: clamp(200px, 34vw, 340px);
+  border-bottom: 1px solid var(--rule);
+  background: radial-gradient(ellipse at 50% 48%, color-mix(in srgb, var(--blue) 12%, transparent), transparent 66%);
+  pointer-events: none;
+}
+.fold-scene {
+  position: relative;
+  width: min(88%, 850px);
+  height: 78%;
+  perspective: 1050px;
+  perspective-origin: 50% 56%;
+  transform: translateY(calc((1 - var(--fold-progress, 0)) * 17px)) rotate(calc((1 - var(--fold-progress, 0)) * -3deg));
+}
+.fold-base, .fold-face { border: 1px solid #746751; }
+.fold-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
+  align-items: stretch;
+  gap: 4%;
+  padding: 3%;
+  background-color: #e5d9bd;
+}
+.fold-base {
+  position: absolute;
+  inset: 50% 0 0;
+  border-top: 0;
+  background: linear-gradient(#3a352e38, transparent 32%), #e5d9bd;
+  box-shadow: 0 17px 25px #0004;
+}
+.fold-leaf {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 50%;
+  transform-origin: center bottom;
+  transform-style: preserve-3d;
+  transform: rotateX(calc((1 - var(--fold-progress, 0)) * -122deg));
+}
+.fold-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.fold-face--front { filter: brightness(calc(.68 + var(--fold-progress, 0) * .32)); }
+.fold-face--back {
+  transform: rotateX(180deg);
+  background: repeating-linear-gradient(90deg, #302c2220 0 1px, transparent 1px 4px), linear-gradient(0deg, #968160, #b8a786 36%, #d8c7a6);
+  box-shadow: 0 7px 15px #0004;
+}
+.fold-screen { background: radial-gradient(circle, #ecd8a8 1px, transparent 1.45px) 0 0 / 5px 5px, #455646; }
+.fold-columns { background: repeating-linear-gradient(0deg, #6d634e 0 1px, transparent 1px 6px); opacity: .72; }
+.fold-chart {
+  background: linear-gradient(#a56746, #a56746) 7% 100% / 15% 36% no-repeat,
+    linear-gradient(#607561, #607561) 33% 100% / 15% 64% no-repeat,
+    linear-gradient(#997741, #997741) 59% 100% / 15% 49% no-repeat,
+    linear-gradient(#435c4d, #435c4d) 85% 100% / 15% 83% no-repeat;
+  border-bottom: 1px solid #6d634e;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-scroll-motion="on"] .reading-progress {
+    position: fixed;
+    z-index: 2;
+    display: block;
+    inset: 0 0 auto;
+    height: 3px;
+    background: var(--blue);
+    pointer-events: none;
+    transform: scaleX(var(--reading-progress, 0));
+    transform-origin: left;
+  }
+  [data-scroll-motion="on"] .hero-animation {
+    transform: perspective(1100px) translateY(calc(var(--hero-exit, 0) * 18px)) rotateX(calc(var(--hero-exit, 0) * 12deg));
+    transform-origin: center bottom;
+  }
+  [data-scroll-motion="on"] [data-scroll-reveal] {
+    opacity: calc(.65 + var(--reveal, 1) * .35);
+    transform: translateY(calc((1 - var(--reveal, 1)) * 23px));
+  }
+  [data-scroll-motion="on"] [data-scroll-reveal]:focus-within {
+    opacity: 1;
+    transform: none;
+  }
+  [data-scroll-motion="on"] .score-ring {
+    animation: none;
+    background: conic-gradient(var(--score-color, var(--green)) calc(var(--score-angle, 0deg) * var(--reveal, 1)), var(--track) 0deg);
+  }
+  [data-scroll-motion="on"] .breakdown-fill {
+    animation: none;
+    transform: scaleX(var(--reveal, 1));
+    transform-origin: left;
+  }
+}
+
+@media (max-width: 620px) {
+  .masthead-tools { gap: 5px; }
+  .masthead-tools .edition-toggle { min-height: 35px; gap: 5px; padding-inline: 6px; font-size: 10px; }
+  .page-turn { height: clamp(142px, 48vw, 210px); }
+  .fold-scene { width: 91%; }
+}

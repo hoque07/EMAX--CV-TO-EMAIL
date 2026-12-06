@@ -1,6 +1,6 @@
 {
   "name": "emax-cv-to-email",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "description": "A privacy-conscious CV-to-job matcher and application email generator with optional consent-based admin records.",

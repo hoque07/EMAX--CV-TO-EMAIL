@@ -44,6 +44,7 @@ export function initInterfaceMotion(sectionSelector) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
       if (reducedMotion.matches || target.matches(":focus-within")) continue;
+      if (document.documentElement.dataset.scrollMotion === "on" && target.hasAttribute("data-scroll-reveal")) continue;
       const easing = "cubic-bezier(.2,.75,.25,1)";
 
       if (target.matches(iconSelector)) {

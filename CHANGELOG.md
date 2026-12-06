@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.4.0
+
+- Added a reversible, scroll-driven paper fold, a reading progress indicator, and section reveals across the workspace and match report. The score and breakdown bars fill as their panel comes into view. Scroll motion can be disabled separately from the visual theme and follows the device’s reduced-motion setting.
+
 ## 1.3.0
 
 - Added a dark ink edition with a paper theme switch, self-hosted display typography, and a higher-contrast print treatment for the animated CV-to-email illustration.

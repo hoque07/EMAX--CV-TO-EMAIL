@@ -1,5 +1,6 @@
 import { analyseMatch, analyseReferenceStyle, extractApplicantName, extractJobDetails, generateEmail } from "./matcher.js";
-import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.3.0";
+import { initInterfaceMotion } from "./motion.js?v=1.4.0";
+import { initScrollStory } from "./scroll.js?v=1.4.0";
 
 const $ = selector => document.querySelector(selector);
 const state = { cvText: "", cvFileName: "", analysis: null, email: null, referenceStyle: null, recordSaved: false };
@@ -285,7 +286,7 @@ function runAnalysis() {
   $("#resultsSection").classList.remove("hidden");
   setStatus($("#analysisStatus"), "Analysis complete. Review the evidence and edit the email before sending.", "success");
   updateSaveButton();
-  $("#resultsSection").scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+  $("#resultsSection").scrollIntoView({ block: "start" });
 }
 
 async function copyEmail() {
@@ -371,7 +372,7 @@ function startAnotherJob() {
   setStatus($("#analysisStatus"), "Paste the next job description when ready.");
   updateAnalyzeButton();
   updateSaveButton();
-  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "instant" : "smooth" });
+  window.scrollTo({ top: 0 });
 }
 
 cvFile.addEventListener("change", event => readCv(event.target.files[0]));
@@ -445,4 +446,5 @@ else if (window.CV2CAREER_CONFIG?.STATIC_SITE || window.location.hostname.endsWi
   $("#recordPrivacy").classList.add("hidden");
 }
 
+initScrollStory();
 initInterfaceMotion(".hero-copy, .hero-animation, .workspace-heading, .privacy-banner, .input-panel, .results-heading, .results-section .panel, .feature-strip, .feature-grid article");
