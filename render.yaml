@@ -1,0 +1,35 @@
+services:
+  - type: web
+    name: cv2career-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: cv2career-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: PORT
+        value: 10000
+      - key: DATABASE_PATH
+        value: /var/data/cv2career.sqlite
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: DATA_RETENTION_DAYS
+        value: "365"
+      - key: ALLOWED_ORIGINS
+        value: https://hoque07.github.io
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

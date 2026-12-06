@@ -1,0 +1,13 @@
+﻿# Changelog
+
+## 1.1.0
+
+- Renamed the public site and admin dashboard to EMAX.
+- Added optional reference email styling. Drafts adapt their tone, greeting, length, list format, and sign-off using the sample as a style guide.
+- Added motion to page entry, the match report, score indicators, and button interactions, with support for reduced-motion preferences.
+- Added automated tests before Pages deployment and a plain-text VS Code update guide.
+- Kept recording and admin tools available with a configured Node API. The public Pages preview runs in the browser.
+
+## 1.0.0
+
+- Initial CV parsing, job-fit analysis, email drafting, local SQLite storage, and consent-based admin review.

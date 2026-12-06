@@ -1,0 +1,117 @@
+﻿EMAX | VS CODE UPDATE GUIDE
+===========================
+
+This guide uses PowerShell in VS Code. Work from the Git checkout containing
+package.json. The local app and the public GitHub Pages site use the same
+matching and drafting code.
+
+1. OPEN OR CLONE THE PROJECT
+
+   If the repository is already on your PC, choose File > Open Folder in
+   VS Code and select it. Otherwise, use Git: Clone from the Command Palette
+   (Ctrl+Shift+P) and enter this address.
+
+   https://github.com/hoque07/EMAX--CV-TO-EMAIL.git
+
+   Open Terminal > New Terminal, then check your tools.
+
+   node --version
+   git --version
+
+   The minimum Node version is 22.13. If Git is missing from the terminal,
+   use GitHub Desktop to clone and manage branches, or install Git for Windows
+   and reopen VS Code.
+
+2. START FROM THE LATEST VERSION
+
+   git switch main
+   git pull --ff-only
+   git switch -c feature/describe-your-change
+
+   Replace describe-your-change with a few words about the update. If Git
+   reports unsaved changes or a merge conflict, review them in Source Control
+   before continuing.
+
+3. EDIT THE RIGHT FILES
+
+   public/site/index.html        Page text, sections, and form controls
+   public/site/styles.css        Layout, colors, and motion
+   public/site/src/app.js        Browser events and draft editor
+   public/site/src/matcher.js    Matching and reference email style
+   public/admin/                Admin screens
+   server/                      API, database, setup, and backups
+   tests/                       Automated checks
+   CHANGELOG.md                 Release notes
+
+   Use Ctrl+P in VS Code to open a file by name. Edit text files directly
+   in VS Code and save with Ctrl+S.
+
+4. RUN AND TEST USING SAMPLE TEXT
+
+   On a new checkout, run setup once. It creates the local .env file.
+
+   npm.cmd run setup
+   npm.cmd run dev
+
+   Open http://127.0.0.1:3000/ in your browser. Stop the server with Ctrl+C
+   when finished. If port 3000 is already in use, use the running EMAX
+   instance from this checkout or stop that instance before starting dev.
+
+   For a quick check, create a sample .txt file outside the Git checkout
+   with a made-up name and a few skills or achievements. Use a fictional
+   job description and a made-up reference email.
+
+   - Upload the TXT file, paste the job, and select Analyse job fit.
+   - Check that a draft appears with the default writing style.
+   - Open Reference email in the draft editor, paste your sample, and
+     select Apply reference style. Check the tone, layout, and source facts.
+   - Remove the reference style and check that the standard draft returns.
+   - If you changed motion or spacing, check a narrow browser window and
+     test the browser's reduced-motion preference.
+   - If you changed the API or admin, test with a local sample database.
+
+   Open a second terminal to run the automated tests.
+
+   npm.cmd test
+
+   Keep sample CVs, private emails, .env, database files, exports, and
+   credentials outside your commits. Check the staged file list before push.
+
+5. REVIEW, PUSH, AND PUBLISH
+
+   git status --short
+   git add -- path/to/file
+   git diff --cached
+   git commit -m "Describe the update"
+   git push -u origin HEAD
+
+   Replace path/to/file with each intended file. You can also stage files and
+   commit from the Source Control panel in VS Code. Open a pull request against
+   main on GitHub. Review the diff and the Node tests before merging.
+
+   A push or merge to main runs the GitHub Pages workflow. Open the Actions
+   tab and check that the EMAX GitHub Pages run completed. The live address is
+   https://hoque07.github.io/EMAX--CV-TO-EMAIL/
+
+   GitHub Pages needs to be configured once in repository Settings > Pages.
+   Choose GitHub Actions under Build and deployment. For a failed run, read
+   the first failing step in Actions and rerun after correcting it.
+
+6. VERSION AND ROLLBACK
+
+   For a release, update VERSION, package.json, the version shown in both HTML
+   footers, and CHANGELOG.md in the same pull request. Use a patch version for
+   fixes, a minor version for compatible features, and a major version for
+   breaking changes. After merge and a successful deploy, tag the release
+   commit from an up-to-date main branch.
+
+   git switch main
+   git pull --ff-only
+   git tag -a v1.1.1 -m "EMAX v1.1.1"
+   git push origin v1.1.1
+
+   Replace v1.1.1 with the version in VERSION. If a site release breaks,
+   revert the relevant change in a pull request and allow Pages to deploy
+   the corrected main branch. Before changes to SQLite, back up the local
+   database with npm.cmd run db:backup. The public GitHub Pages deployment
+   does not contain the Node API or any SQLite data.

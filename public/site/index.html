@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101b33">
+  <meta name="description" content="Match your CV to a job description, review evidence-based fit insights, and create a tailored application email.">
+  <title>EMAX — CV-to-Job Matcher</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="./config.js"></script>
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="EMAX home">
+        <img class="brand-mark" src="./favicon.svg" alt="" width="34" height="34">
+        <span class="brand-name">EMAX</span>
+      </a>
+      <div class="topbar-right">
+        <span class="privacy-status"><span class="status-dot"></span> Private CV processing</span>
+        <a class="admin-link" id="adminLink" href="/admin/" target="_blank" rel="noreferrer">Admin</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow"><span></span> A SMARTER APPLICATION WORKFLOW</div>
+        <h1>Make your experience<br><em>fit the opportunity.</em></h1>
+        <p>Upload your CV, paste a job circular, understand your match, and create a professional application email grounded in your actual experience.</p>
+        <div class="hero-points">
+          <span><b>01</b> Extract your CV</span>
+          <span><b>02</b> Analyse job fit</span>
+          <span><b>03</b> Generate your email</span>
+        </div>
+      </section>
+
+      <section class="privacy-banner" aria-label="Privacy notice">
+        <span class="privacy-icon" aria-hidden="true">⌑</span>
+        <div>
+          <strong>Your CV is processed in your browser.</strong>
+          <p>The CV file and extracted CV text stay in this browser tab.<span id="recordPrivacy"> Application records are sent to the admin database only if you explicitly choose to share them after analysis.</span></p>
+        </div>
+      </section>
+
+      <section class="input-grid" aria-label="CV and job inputs">
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <span class="step">01</span>
+            <div><h2>Upload your CV</h2><p>Extract your experience, skills and achievements.</p></div>
+          </div>
+          <label class="drop-zone" id="dropZone" for="cvFile">
+            <span class="upload-symbol" aria-hidden="true">↑</span>
+            <strong id="uploadTitle">Drop your CV here or <span>browse files</span></strong>
+            <small>PDF, DOCX or TXT · Maximum 15 MB</small>
+            <input id="cvFile" type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain">
+          </label>
+          <div id="cvStatus" class="status-line" aria-live="polite">No CV uploaded yet.</div>
+          <div id="cvDetails" class="cv-details hidden">
+            <div class="file-summary">
+              <span class="file-type" id="fileType">PDF</span>
+              <div class="file-meta"><strong id="fileName">resume.pdf</strong><small id="fileStats">0 words extracted</small></div>
+              <button class="quiet-button" id="removeCvBtn" type="button">Remove</button>
+            </div>
+            <label class="field-label" for="applicantName">Applicant name</label>
+            <input class="text-input" id="applicantName" type="text" placeholder="Check or enter your name" maxlength="100">
+            <details class="text-preview"><summary>Review extracted CV text</summary><pre id="cvPreview"></pre></details>
+          </div>
+        </article>
+
+        <article class="panel input-panel">
+          <div class="panel-heading">
+            <span class="step">02</span>
+            <div><h2>Paste the job circular</h2><p>Use the complete vacancy announcement for better analysis.</p></div>
+          </div>
+          <label class="field-label" for="jobDescription">Job description <span class="required">*</span></label>
+          <textarea id="jobDescription" class="job-textarea" placeholder="Paste the job title, company name, responsibilities, qualifications, skills and application email..."></textarea>
+          <div class="field-hint"><span id="jobCharCount">0</span> characters</div>
+          <div class="field-divider"></div>
+          <div class="field-grid">
+            <div><label class="field-label" for="companyName">Company name</label><input class="text-input" id="companyName" type="text" placeholder="Auto-detected or enter manually" maxlength="140"></div>
+            <div><label class="field-label" for="jobTitle">Position / job title</label><input class="text-input" id="jobTitle" type="text" placeholder="Auto-detected or enter manually" maxlength="140"></div>
+          </div>
+          <div class="field-group spaced-top">
+            <label class="field-label" for="recipientEmail">Recruitment email <span class="optional">Optional</span></label>
+            <input class="text-input" id="recipientEmail" type="email" placeholder="recruitment@company.com" maxlength="180">
+          </div>
+          <button id="analyzeBtn" class="primary-button full-button" type="button" disabled><span>Analyse job fit</span><span aria-hidden="true">→</span></button>
+          <div id="analysisStatus" class="status-line" aria-live="polite">Upload your CV and paste a job description to begin.</div>
+        </article>
+      </section>
+
+      <section id="resultsSection" class="results-section hidden" aria-live="polite">
+        <div class="results-heading">
+          <div><div class="eyebrow"><span></span> YOUR MATCH REPORT</div><h2>Job-fit analysis</h2><p id="analysisSubtitle">Based on evidence found in your CV and the job description.</p></div>
+          <button id="newJobBtn" class="secondary-button" type="button">Analyse another job <span>↗</span></button>
+        </div>
+
+        <div class="report-grid">
+          <article class="panel score-panel">
+            <div class="panel-label-row"><span class="panel-kicker">ESTIMATED JOB FIT</span><span class="info-mark" title="A text-based estimate, not a prediction of hiring success.">i</span></div>
+            <div class="score-layout">
+              <div class="score-ring" id="scoreRing"><div><strong id="fitScore">0%</strong><small>match score</small></div></div>
+              <div class="score-summary"><h3 id="fitLabel">Awaiting analysis</h3><p id="fitDescription">Your score will appear here after analysis.</p><span class="confidence-chip" id="confidenceChip">Evidence confidence: —</span></div>
+            </div>
+            <div class="score-breakdown" id="scoreBreakdown"></div>
+            <p class="score-disclaimer">This is a heuristic text-match estimate based on the CV and job description. It is not a hiring probability. A missing keyword does not prove you lack that skill.</p>
+          </article>
+
+          <article class="panel skills-panel">
+            <div class="panel-label-row"><div><span class="panel-kicker">REQUIREMENT COVERAGE</span><h3>Skills comparison</h3></div><span class="count-chip" id="skillsCount">0 matched</span></div>
+            <div class="skill-group"><h4><span class="legend-dot matched-dot"></span> Evidence found in your CV</h4><div id="matchedSkills" class="skill-list"><span class="empty-state">No analysis yet.</span></div></div>
+            <div class="skill-group missing-group"><h4><span class="legend-dot missing-dot"></span> Not clearly evidenced</h4><div id="missingSkills" class="skill-list"><span class="empty-state">No analysis yet.</span></div></div>
+          </article>
+        </div>
+
+        <article class="panel evidence-panel">
+          <div class="panel-label-row"><div><span class="panel-kicker">SOURCE-BASED REVIEW</span><h3>Relevant CV evidence</h3></div><span class="muted-label">Selected from your uploaded CV</span></div>
+          <div id="evidenceList" class="evidence-list"></div>
+          <div id="gapNote" class="gap-note hidden"></div>
+        </article>
+
+        <article class="panel email-panel">
+          <div class="email-topline">
+            <div><span class="panel-kicker">YOUR APPLICATION DRAFT</span><h3>Professional application email</h3><p>Review every claim and edit the draft before sending.</p></div>
+            <span class="email-symbol" aria-hidden="true">✉</span>
+          </div>
+          <div class="email-controls">
+            <div><label class="field-label" for="emailSubject">Email subject</label><input id="emailSubject" class="text-input" type="text" maxlength="220"></div>
+            <div><label class="field-label" for="emailTo">Send to</label><input id="emailTo" class="text-input" type="text" readonly placeholder="Recruitment email not provided"></div>
+            <div><label class="field-label" for="emailTone">Writing style</label><select id="emailTone" class="text-input"><option value="professional">Professional</option><option value="concise">Concise</option><option value="confident">Confident</option></select></div>
+          </div>
+          <details id="referenceSection" class="reference-section">
+            <summary>Reference email <span class="optional">Optional</span></summary>
+            <div class="reference-content">
+              <label class="field-label" for="referenceEmail">Sample email</label>
+              <p id="referenceHint">Paste a sample to guide the tone and format. Applying it replaces the draft body. Your sample stays in this browser tab.</p>
+              <textarea id="referenceEmail" class="email-textarea reference-textarea" aria-describedby="referenceHint" autocomplete="off" maxlength="12000" rows="5" placeholder="Paste an email written in the style you want to use…"></textarea>
+              <div class="reference-actions">
+                <button id="applyReferenceBtn" class="secondary-button" type="button">Apply reference style</button>
+                <button id="removeReferenceBtn" class="secondary-button hidden" type="button">Remove reference style</button>
+                <span id="referenceStatus" class="action-status" role="status"></span>
+              </div>
+            </div>
+          </details>
+          <label class="field-label email-body-label" for="emailBody">Email body</label>
+          <textarea id="emailBody" class="email-textarea" spellcheck="true"></textarea>
+          <div class="email-actions"><span id="copyStatus" class="action-status" aria-live="polite"></span><div class="button-row"><button id="downloadBtn" class="secondary-button" type="button">Download .txt</button><button id="copyBtn" class="primary-button" type="button">Copy application email <span>↗</span></button></div></div>
+        </article>
+
+        <article id="savePanel" class="panel save-panel">
+          <div class="save-copy"><span class="panel-kicker">OPTIONAL ADMIN RECORD</span><h3>Save this application record?</h3><p>Only save if you want the site owner to review this application record in the admin dashboard. Your CV file and full extracted CV text are never included.</p></div>
+          <label class="consent-row" for="shareConsent"><input id="shareConsent" type="checkbox"><span>I agree to share my name (if entered), company, job title, pasted job description, match report, and generated email draft with the EMAX site administrator.</span></label>
+          <div class="save-actions"><button id="saveRecordBtn" class="secondary-button" type="button" disabled>Save record for admin</button><span id="saveStatus" class="action-status" aria-live="polite">No record will be saved unless you opt in.</span></div>
+        </article>
+      </section>
+
+      <section class="feature-strip">
+        <div class="eyebrow"><span></span> BUILT FOR REPEAT USE</div>
+        <h2>One clear workflow for every application.</h2>
+        <div class="feature-grid">
+          <article><span>01</span><h3>Evidence, not invention</h3><p>Email claims are drawn from the CV text. Review the draft before sending.</p></article>
+          <article><span>02</span><h3>Transparent matching</h3><p>See matched skills, missing evidence and the components behind the score.</p></article>
+          <article><span>03</span><h3>Private by default</h3><p>CV processing stays in the browser. Sharing an application record requires consent.</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28"><span class="brand-name">EMAX</span></a><span>Version 1.1.0 · Built for focused applications</span></footer>
+  </div>
+</body>
+</html>

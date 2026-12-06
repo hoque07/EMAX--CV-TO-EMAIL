@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#101b33">
+  <title>EMAX Admin</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./admin.css">
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+  <div class="admin-shell">
+    <header class="admin-header">
+      <a class="brand" href="/" aria-label="EMAX home"><img src="/favicon.svg" width="34" height="34" alt=""><span>EMAX <small>ADMIN</small></span></a>
+      <div class="header-actions"><span class="secure-label"><i></i> Protected workspace</span><button id="logoutBtn" class="button button-light hidden" type="button">Sign out</button></div>
+    </header>
+
+    <main>
+      <section id="loginView" class="login-layout">
+        <div class="login-intro"><span class="eyebrow">ADMINISTRATION</span><h1>Application records,<br><em>kept in one place.</em></h1><p>Sign in to review records that users explicitly agreed to share. CV files and full extracted CV text are not stored in this database.</p></div>
+        <form id="loginForm" class="login-card">
+          <div class="card-kicker">SECURE SIGN IN</div><h2>Welcome back</h2><p>Use your locally configured admin credentials.</p>
+          <label for="username">Username</label><input id="username" name="username" autocomplete="username" required maxlength="80">
+          <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="300">
+          <button class="button button-primary" type="submit">Sign in <span>→</span></button>
+          <div id="loginStatus" class="message" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section id="dashboardView" class="dashboard hidden">
+        <div class="dashboard-heading"><div><span class="eyebrow">OVERVIEW</span><h1>Application records</h1><p>Review, export, import and delete consented application records.</p></div><div class="dashboard-user">Signed in as <strong id="adminUsername">admin</strong></div></div>
+        <div class="stat-grid">
+          <article class="stat-card"><span>Total records</span><strong id="totalRecords">0</strong></article>
+          <article class="stat-card"><span>Average fit score</span><strong id="averageFit">—</strong></article>
+          <article class="stat-card"><span>Companies represented</span><strong id="companyCount">0</strong></article>
+        </div>
+        <section class="records-card">
+          <div class="records-toolbar"><div><h2>Shared applications</h2><p id="recordsCaption">Loading records…</p></div><div class="toolbar-actions"><button id="exportJsonBtn" class="button button-light" type="button">Export JSON</button><button id="exportCsvBtn" class="button button-light" type="button">Export CSV</button><label class="button button-light import-button" for="importFile">Import JSON<input id="importFile" type="file" accept=".json,application/json"></label><button id="deleteAllBtn" class="button button-danger" type="button">Delete all</button></div></div>
+          <div class="search-row"><input id="searchInput" type="search" placeholder="Search applicant, company or position…"><span id="recordCount" class="record-count">0 records</span></div>
+          <div class="table-wrap"><table><thead><tr><th>Applicant</th><th>Company / position</th><th>Fit</th><th>Submitted</th><th></th></tr></thead><tbody id="recordsBody"><tr><td colspan="5" class="empty-cell">No records yet.</td></tr></tbody></table></div>
+          <div id="dashboardStatus" class="message" aria-live="polite"></div>
+        </section>
+        <section id="detailCard" class="detail-card hidden">
+          <div class="detail-heading"><div><span class="eyebrow">RECORD DETAILS</span><h2 id="detailTitle">Application</h2><p id="detailMeta"></p></div><button id="closeDetailBtn" class="button button-light" type="button">Close</button></div>
+          <div class="detail-grid"><div><h3>Job description</h3><pre id="detailJob"></pre></div><div><h3>Match report</h3><div id="detailScore" class="detail-score"></div><h3>Matched skills</h3><div id="detailMatched" class="tag-list"></div><h3>Not clearly evidenced</h3><div id="detailMissing" class="tag-list"></div></div></div>
+          <div class="detail-email"><h3>Generated email</h3><strong id="detailSubject"></strong><pre id="detailBody"></pre></div>
+        </section>
+        <p class="retention-note">Privacy reminder: records are stored only after explicit user consent. Delete records when they are no longer needed. Local and hosted databases are separate until you export and import a backup.</p>
+      </section>
+    </main>
+    <footer>EMAX · Admin console · Version 1.1.0</footer>
+  </div>
+</body>
+</html>
