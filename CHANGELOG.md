@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.2.0
+
+- Redesigned EMAX with an editorial masthead, paper palette, animated print-style artwork, and a clearer application workspace. Refined the typesetting and layout of match reports and email drafts.
+
 ## 1.1.3
 
 - Added text reveals as content comes into view, a continuously moving background, and animated interface icons. Reduced-motion settings keep these effects still.

@@ -1,5 +1,5 @@
 import { analyseMatch, analyseReferenceStyle, extractApplicantName, extractJobDetails, generateEmail } from "./matcher.js";
-import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.1.3";
+import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.2.0";
 
 const $ = selector => document.querySelector(selector);
 const state = { cvText: "", cvFileName: "", analysis: null, email: null, referenceStyle: null, recordSaved: false };
@@ -147,7 +147,7 @@ function renderSkills(container, skills, type) {
 function renderAnalysis(analysis, company, role) {
   const score = analysis.score;
   $("#fitScore").textContent = `${score}%`;
-  const ringColor = score >= 75 ? "#188653" : score >= 50 ? "#d28b18" : "#b42318";
+  const ringColor = score >= 75 ? "var(--green)" : score >= 50 ? "var(--amber)" : "var(--red)";
   const scoreRing = $("#scoreRing");
   scoreRing.style.setProperty("--score-color", ringColor);
   scoreRing.style.setProperty("--score-angle", `${score * 3.6}deg`);
@@ -445,4 +445,4 @@ else if (window.CV2CAREER_CONFIG?.STATIC_SITE || window.location.hostname.endsWi
   $("#recordPrivacy").classList.add("hidden");
 }
 
-initInterfaceMotion(".hero-copy, .hero-animation, .privacy-banner, .input-panel, .results-heading, .results-section .panel, .feature-strip, .feature-grid article");
+initInterfaceMotion(".hero-copy, .hero-animation, .workspace-heading, .privacy-banner, .input-panel, .results-heading, .results-section .panel, .feature-strip, .feature-grid article");

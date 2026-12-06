@@ -5,7 +5,7 @@ const iconSelector = "[data-motion-icon]";
 const textSelector = [
   "h1", "h2", "h3", "h4", "p", "summary", "button", "label:not(.drop-zone, .import-button)",
   "input:not([type=file], [type=checkbox])", "textarea", "select", "pre", "th", "td",
-  ".brand-name", ".eyebrow", ".hero-points span", ".privacy-status", ".admin-link",
+  ".brand-name", ".eyebrow", ".masthead-utility > span", ".section-nav a", ".hero-action",
   ".privacy-banner strong", ".drop-zone strong", ".drop-zone small", ".file-meta > *",
   ".field-hint", ".status-line", ".action-status", ".message", ".panel-kicker", ".muted-label",
   ".score-ring > div", ".breakdown-row", ".confidence-chip", ".count-chip", ".skill-chip",

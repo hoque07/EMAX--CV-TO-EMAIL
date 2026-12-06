@@ -1,5 +1,12 @@
 body { isolation: isolate; }
 
+.editorial-theme {
+  --ambient-first: rgba(182, 154, 91, .31);
+  --ambient-first-edge: rgba(199, 167, 105, .13);
+  --ambient-second: rgba(101, 151, 116, .25);
+  --ambient-second-edge: rgba(143, 170, 121, .13);
+}
+
 .site-background {
   position: fixed;
   z-index: -1;
@@ -17,12 +24,12 @@ body { isolation: isolate; }
 .site-background::before {
   top: -32vmin;
   left: -26vmin;
-  background: radial-gradient(ellipse, rgba(133, 165, 255, .56), rgba(169, 184, 255, .28) 32%, transparent 70%);
+  background: radial-gradient(ellipse, var(--ambient-first, rgba(133, 165, 255, .56)), var(--ambient-first-edge, rgba(169, 184, 255, .28)) 32%, transparent 70%);
 }
 .site-background::after {
   right: -26vmin;
   bottom: -35vmin;
-  background: radial-gradient(ellipse, rgba(91, 202, 189, .37), rgba(135, 183, 245, .25) 35%, transparent 72%);
+  background: radial-gradient(ellipse, var(--ambient-second, rgba(91, 202, 189, .37)), var(--ambient-second-edge, rgba(135, 183, 245, .25)) 35%, transparent 72%);
 }
 
 .interface-icon {
@@ -130,6 +137,7 @@ body { isolation: isolate; }
   [data-motion-icon] { transition: translate 220ms ease-out, rotate 220ms ease-out; }
   .drop-zone:is(:hover, :focus-within, .drag-over) .interface-icon--upload { translate: 0 -3px; }
   button:not(:disabled):is(:hover, :focus-visible) .interface-icon { translate: 2px 0; }
+  .hero-action:is(:hover, :focus-visible) .interface-icon { translate: 2px 0; }
   .brand:is(:hover, :focus-visible) [data-motion-icon],
   .privacy-banner:hover .interface-icon,
   .feature-grid article:hover .interface-icon,
