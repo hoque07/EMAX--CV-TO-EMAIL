@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.1.1
+
+- Added a replayable CV-to-email animation on the home page and made the match score animation more visible. The home-page animation starts automatically only when reduced motion is disabled.
+
 ## 1.1.0
 
 - Renamed the public site and admin dashboard to EMAX.

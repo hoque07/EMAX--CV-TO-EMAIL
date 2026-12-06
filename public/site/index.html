@@ -8,11 +8,11 @@
   <title>EMAX — CV-to-Job Matcher</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
-  <link rel="stylesheet" href="./styles.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <link rel="stylesheet" href="./styles.css?v=1.1.1">
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <script src="./config.js"></script>
-  <script type="module" src="./src/app.js"></script>
+  <script type="module" src="./src/app.js?v=1.1.1"></script>
 </head>
 <body>
   <div class="site-shell">
@@ -29,13 +29,29 @@
 
     <main>
       <section class="hero">
-        <div class="eyebrow"><span></span> A SMARTER APPLICATION WORKFLOW</div>
-        <h1>Make your experience<br><em>fit the opportunity.</em></h1>
-        <p>Upload your CV, paste a job circular, understand your match, and create a professional application email grounded in your actual experience.</p>
-        <div class="hero-points">
-          <span><b>01</b> Extract your CV</span>
-          <span><b>02</b> Analyse job fit</span>
-          <span><b>03</b> Generate your email</span>
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> A SMARTER APPLICATION WORKFLOW</div>
+          <h1>Make your experience<br><em>fit the opportunity.</em></h1>
+          <p>Upload your CV, paste a job circular, understand your match, and create a professional application email grounded in your actual experience.</p>
+          <div class="hero-points">
+            <span><b>01</b> Extract your CV</span>
+            <span><b>02</b> Analyse job fit</span>
+            <span><b>03</b> Generate your email</span>
+          </div>
+        </div>
+        <div class="hero-animation">
+          <div id="heroAnimation" class="animation-stage" aria-hidden="true">
+            <span class="animation-connection"></span>
+            <div class="animation-document">
+              <span class="animation-avatar"></span>
+              <span class="animation-text"></span>
+              <span class="animation-text"></span>
+              <span class="animation-text"></span>
+              <span class="animation-scan"></span>
+            </div>
+            <div class="animation-envelope"><span class="animation-check">✓</span></div>
+          </div>
+          <button id="replayAnimation" class="animation-replay" type="button"><span aria-hidden="true">↻</span> Replay animation</button>
         </div>
       </section>
 
@@ -170,7 +186,7 @@
       </section>
     </main>
 
-    <footer class="footer"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28"><span class="brand-name">EMAX</span></a><span>Version 1.1.0 · Built for focused applications</span></footer>
+    <footer class="footer"><a class="brand footer-brand" href="./"><img class="brand-mark" src="./favicon.svg" alt="" width="28" height="28"><span class="brand-name">EMAX</span></a><span>Version 1.1.1 · Built for focused applications</span></footer>
   </div>
 </body>
 </html>

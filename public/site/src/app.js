@@ -400,6 +400,14 @@ emailTone.addEventListener("change", () => {
 });
 $("#applyReferenceBtn").addEventListener("click", applyReference);
 removeReferenceBtn.addEventListener("click", removeReference);
+$("#replayAnimation").addEventListener("click", () => {
+  const stage = $("#heroAnimation");
+  stage.classList.add("play-motion");
+  stage.getAnimations({ subtree: true }).forEach(animation => {
+    animation.currentTime = 0;
+    animation.play();
+  });
+});
 function markRecordDirty() {
   if (!state.analysis) return;
   if (state.recordSaved) {
