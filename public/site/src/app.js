@@ -1,5 +1,5 @@
 import { analyseMatch, analyseReferenceStyle, extractApplicantName, extractJobDetails, generateEmail } from "./matcher.js";
-import { initInterfaceMotion, reducedMotion } from "./motion.js";
+import { initInterfaceMotion, reducedMotion } from "./motion.js?v=1.1.3";
 
 const $ = selector => document.querySelector(selector);
 const state = { cvText: "", cvFileName: "", analysis: null, email: null, referenceStyle: null, recordSaved: false };
@@ -201,6 +201,8 @@ function renderAnalysis(analysis, company, role) {
     card.className = "evidence-item";
     const check = document.createElement("span");
     check.className = "evidence-check";
+    check.setAttribute("aria-hidden", "true");
+    check.setAttribute("data-motion-icon", "");
     check.textContent = "✓";
     const paragraph = document.createElement("p");
     paragraph.textContent = item;

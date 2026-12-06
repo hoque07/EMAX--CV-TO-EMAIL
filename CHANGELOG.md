@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.1.3
+
+- Added text reveals as content comes into view, a continuously moving background, and animated interface icons. Reduced-motion settings keep these effects still.
+
 ## 1.1.2
 
 - The CV-to-email animation now loops automatically. Buttons and sections respond to clicks, and sections animate into view. The interface honors reduced-motion preferences.

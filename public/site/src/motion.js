@@ -1,6 +1,16 @@
 export const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const controlSelector = "button, a[href], summary, .drop-zone, .import-button";
+const iconSelector = "[data-motion-icon]";
+const textSelector = [
+  "h1", "h2", "h3", "h4", "p", "summary", "button", "label:not(.drop-zone, .import-button)",
+  "input:not([type=file], [type=checkbox])", "textarea", "select", "pre", "th", "td",
+  ".brand-name", ".eyebrow", ".hero-points span", ".privacy-status", ".admin-link",
+  ".privacy-banner strong", ".drop-zone strong", ".drop-zone small", ".file-meta > *",
+  ".field-hint", ".status-line", ".action-status", ".message", ".panel-kicker", ".muted-label",
+  ".score-ring > div", ".breakdown-row", ".confidence-chip", ".count-chip", ".skill-chip",
+  ".gap-note", ".stat-card > span", ".stat-card > strong", ".footer > span"
+].join(", ");
 
 export function initInterfaceMotion(sectionSelector) {
   if (typeof Element.prototype.animate !== "function") return;
@@ -27,18 +37,51 @@ export function initInterfaceMotion(sectionSelector) {
   }, { capture: true });
 
   if (!("IntersectionObserver" in window)) return;
+  const revealSelector = `${sectionSelector}, ${textSelector}, ${iconSelector}`;
   const observer = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      const section = entry.target;
-      observer.unobserve(section);
-      if (reducedMotion.matches || section.matches(":focus-within")) continue;
-      section.animate([
-        { opacity: 0.68, translate: "0 14px" },
-        { opacity: 1, translate: "0 0" }
-      ], { duration: 460, easing: "cubic-bezier(.2,.75,.25,1)" });
+    let textIndex = 0;
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      if (reducedMotion.matches || target.matches(":focus-within")) continue;
+      const easing = "cubic-bezier(.2,.75,.25,1)";
+
+      if (target.matches(iconSelector)) {
+        target.animate([
+          { opacity: 0.62, scale: 0.78, rotate: "-12deg" },
+          { opacity: 1, scale: 1.09, rotate: "5deg", offset: 0.62 },
+          { opacity: 1, scale: 1, rotate: "0deg" }
+        ], { duration: 580, easing });
+      } else if (target.matches(textSelector)) {
+        const delay = Math.min(textIndex, 8) * 14;
+        textIndex += 1;
+        target.animate([
+          { opacity: 0.66, translate: "0 7px" },
+          { opacity: 1, translate: "0 0" }
+        ], { duration: 420, delay, easing, fill: "backwards" });
+      } else {
+        target.animate([
+          { opacity: 0.8, translate: "0 12px" },
+          { opacity: 1, translate: "0 0" }
+        ], { duration: 460, easing });
+      }
     }
   }, { threshold: 0.12 });
 
-  document.querySelectorAll(sectionSelector).forEach(section => observer.observe(section));
+  document.querySelectorAll(revealSelector).forEach(element => observer.observe(element));
+
+  new MutationObserver(records => {
+    for (const { addedNodes, removedNodes } of records) {
+      for (const node of addedNodes) {
+        if (!(node instanceof Element) || !node.isConnected) continue;
+        if (node.matches(revealSelector)) observer.observe(node);
+        node.querySelectorAll(revealSelector).forEach(element => observer.observe(element));
+      }
+      for (const node of removedNodes) {
+        if (!(node instanceof Element) || node.isConnected) continue;
+        observer.unobserve(node);
+        node.querySelectorAll(revealSelector).forEach(element => observer.unobserve(element));
+      }
+    }
+  }).observe(document.body, { childList: true, subtree: true });
 }

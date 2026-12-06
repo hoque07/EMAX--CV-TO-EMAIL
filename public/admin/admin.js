@@ -1,4 +1,4 @@
-import { initInterfaceMotion } from "../src/motion.js";
+import { initInterfaceMotion } from "../src/motion.js?v=1.1.3";
 
 const $ = selector => document.querySelector(selector);
 let records = [];

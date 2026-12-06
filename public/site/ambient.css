@@ -1,0 +1,148 @@
+body { isolation: isolate; }
+
+.site-background {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.site-background::before,
+.site-background::after {
+  content: "";
+  position: absolute;
+  width: clamp(480px, 82vw, 1240px);
+  aspect-ratio: 1.4;
+}
+.site-background::before {
+  top: -32vmin;
+  left: -26vmin;
+  background: radial-gradient(ellipse, rgba(133, 165, 255, .56), rgba(169, 184, 255, .28) 32%, transparent 70%);
+}
+.site-background::after {
+  right: -26vmin;
+  bottom: -35vmin;
+  background: radial-gradient(ellipse, rgba(91, 202, 189, .37), rgba(135, 183, 245, .25) 35%, transparent 72%);
+}
+
+.interface-icon {
+  position: relative;
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+.interface-icon::before, .interface-icon::after { position: absolute; }
+.interface-icon--shield::before {
+  content: "";
+  inset: 0;
+  background: currentColor;
+  clip-path: polygon(50% 2%, 91% 20%, 85% 64%, 73% 81%, 50% 98%, 27% 81%, 15% 64%, 9% 20%);
+}
+.interface-icon--shield::after {
+  content: "";
+  top: 4px;
+  left: 6px;
+  width: 3px;
+  height: 6px;
+  border: solid #fff;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.interface-icon--upload::before {
+  content: "";
+  inset: 0 3px 4px;
+  background: currentColor;
+  clip-path: polygon(50% 0, 100% 42%, 84% 57%, 60% 35%, 60% 100%, 40% 100%, 40% 35%, 16% 57%, 0 42%);
+}
+.interface-icon--upload::after {
+  content: "";
+  inset: 9px 0 0;
+  border: 1.5px solid currentColor;
+  border-top: 0;
+  border-radius: 0 0 3px 3px;
+}
+.interface-icon--mail::before {
+  content: "";
+  inset: 2px 0;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+.interface-icon--mail::after {
+  content: "";
+  top: 3px;
+  left: 5px;
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.interface-icon--arrow::before {
+  content: "";
+  inset: 7px 2px auto;
+  height: 1.5px;
+  background: currentColor;
+}
+.interface-icon--arrow::after {
+  content: "";
+  top: 4.5px;
+  right: 2px;
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.interface-icon--copy::before, .interface-icon--copy::after {
+  content: "";
+  border: 1.5px solid currentColor;
+  border-radius: 2px;
+}
+.interface-icon--copy::before { inset: 1px 4px 4px 1px; }
+.interface-icon--copy::after { inset: 4px 1px 1px 4px; background: var(--blue, #315de8); }
+.interface-icon--check::before {
+  content: "";
+  inset: 0;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+}
+.interface-icon--check::after {
+  content: "";
+  top: 4px;
+  left: 6px;
+  width: 3px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.interface-icon--chart {
+  background: linear-gradient(currentColor, currentColor) 1px 13px / 14px 1.5px no-repeat,
+    linear-gradient(currentColor, currentColor) 2px 9px / 3px 5px no-repeat,
+    linear-gradient(currentColor, currentColor) 7px 6px / 3px 8px no-repeat,
+    linear-gradient(currentColor, currentColor) 12px 2px / 3px 12px no-repeat;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-background::before { animation: background-blue-drift 18s ease-in-out infinite; }
+  .site-background::after { animation: background-teal-drift 23s ease-in-out infinite; }
+  [data-motion-icon] { transition: translate 220ms ease-out, rotate 220ms ease-out; }
+  .drop-zone:is(:hover, :focus-within, .drag-over) .interface-icon--upload { translate: 0 -3px; }
+  button:not(:disabled):is(:hover, :focus-visible) .interface-icon { translate: 2px 0; }
+  .brand:is(:hover, :focus-visible) [data-motion-icon],
+  .privacy-banner:hover .interface-icon,
+  .feature-grid article:hover .interface-icon,
+  .email-panel:hover .email-symbol .interface-icon { rotate: -8deg; translate: 0 -2px; }
+}
+
+@keyframes background-blue-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  52% { transform: translate(34vw, 31vh) scale(1.16); }
+  76% { transform: translate(17vw, 35vh) scale(.96); }
+}
+@keyframes background-teal-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  48% { transform: translate(-36vw, -33vh) scale(1.23); }
+  80% { transform: translate(-31vw, -8vh) scale(1.02); }
+}

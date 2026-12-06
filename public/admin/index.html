@@ -8,12 +8,14 @@
   <title>EMAX Admin</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./admin.css">
-  <script type="module" src="./admin.js?v=1.1.2"></script>
+  <link rel="stylesheet" href="/ambient.css?v=1.1.3">
+  <script type="module" src="./admin.js?v=1.1.3"></script>
 </head>
 <body>
+  <div class="site-background" aria-hidden="true"></div>
   <div class="admin-shell">
     <header class="admin-header">
-      <a class="brand" href="/" aria-label="EMAX home"><img src="/favicon.svg" width="34" height="34" alt=""><span>EMAX <small>ADMIN</small></span></a>
+      <a class="brand" href="/" aria-label="EMAX home"><img src="/favicon.svg" width="34" height="34" alt="" data-motion-icon><span class="brand-name">EMAX <small>ADMIN</small></span></a>
       <div class="header-actions"><span class="secure-label"><i></i> Protected workspace</span><button id="logoutBtn" class="button button-light hidden" type="button">Sign out</button></div>
     </header>
 
@@ -24,7 +26,7 @@
           <div class="card-kicker">SECURE SIGN IN</div><h2>Welcome back</h2><p>Use your locally configured admin credentials.</p>
           <label for="username">Username</label><input id="username" name="username" autocomplete="username" required maxlength="80">
           <label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="300">
-          <button class="button button-primary" type="submit">Sign in <span>→</span></button>
+          <button class="button button-primary" type="submit">Sign in <span class="interface-icon interface-icon--arrow" data-motion-icon aria-hidden="true"></span></button>
           <div id="loginStatus" class="message" aria-live="polite"></div>
         </form>
       </section>
@@ -50,7 +52,7 @@
         <p class="retention-note">Privacy reminder: records are stored only after explicit user consent. Delete records when they are no longer needed. Local and hosted databases are separate until you export and import a backup.</p>
       </section>
     </main>
-    <footer>EMAX · Admin console · Version 1.1.2</footer>
+    <footer>EMAX · Admin console · Version 1.1.3</footer>
   </div>
 </body>
 </html>
