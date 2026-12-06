@@ -1,6 +1,10 @@
+import { initInterfaceMotion } from "../src/motion.js";
+
 const $ = selector => document.querySelector(selector);
 let records = [];
 let selectedRecord = null;
+
+initInterfaceMotion(".login-intro, .login-card, .dashboard-heading, .stat-card, .records-card, .detail-card");
 
 function showMessage(element, message, type = "") {
   element.textContent = message;

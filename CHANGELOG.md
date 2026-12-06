@@ -1,5 +1,9 @@
 ﻿# Changelog
 
+## 1.1.2
+
+- The CV-to-email animation now loops automatically. Buttons and sections respond to clicks, and sections animate into view. The interface honors reduced-motion preferences.
+
 ## 1.1.1
 
 - Added a replayable CV-to-email animation on the home page and made the match score animation more visible. The home-page animation starts automatically only when reduced motion is disabled.

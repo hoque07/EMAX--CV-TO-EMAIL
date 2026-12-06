@@ -1,4 +1,5 @@
 import { analyseMatch, analyseReferenceStyle, extractApplicantName, extractJobDetails, generateEmail } from "./matcher.js";
+import { initInterfaceMotion, reducedMotion } from "./motion.js";
 
 const $ = selector => document.querySelector(selector);
 const state = { cvText: "", cvFileName: "", analysis: null, email: null, referenceStyle: null, recordSaved: false };
@@ -14,7 +15,6 @@ const referenceEmail = $("#referenceEmail");
 const referenceStatus = $("#referenceStatus");
 const emailTone = $("#emailTone");
 const removeReferenceBtn = $("#removeReferenceBtn");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function setStatus(element, message, type = "") {
   element.textContent = message;
@@ -400,14 +400,6 @@ emailTone.addEventListener("change", () => {
 });
 $("#applyReferenceBtn").addEventListener("click", applyReference);
 removeReferenceBtn.addEventListener("click", removeReference);
-$("#replayAnimation").addEventListener("click", () => {
-  const stage = $("#heroAnimation");
-  stage.classList.add("play-motion");
-  stage.getAnimations({ subtree: true }).forEach(animation => {
-    animation.currentTime = 0;
-    animation.play();
-  });
-});
 function markRecordDirty() {
   if (!state.analysis) return;
   if (state.recordSaved) {
@@ -450,3 +442,5 @@ else if (window.CV2CAREER_CONFIG?.STATIC_SITE || window.location.hostname.endsWi
   $("#savePanel").classList.add("hidden");
   $("#recordPrivacy").classList.add("hidden");
 }
+
+initInterfaceMotion(".hero-copy, .hero-animation, .privacy-banner, .input-panel, .results-heading, .results-section .panel, .feature-strip, .feature-grid article");
